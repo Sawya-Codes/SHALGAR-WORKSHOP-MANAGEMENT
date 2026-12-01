@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | SHALGAR FABRICATION</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="login-wrap">
+  <main class="login-side">
+    <div class="brand" style="color:#12305a;border:0;padding:0 0 1.2rem">
+      <img src="assets/img/logo.svg" alt="" style="width:52px;height:52px">
+      <div><b style="font-size:1.35rem">SHALGAR FABRICATION</b><span style="color:#5d6b82;font-size:.85rem">Workshop Management System</span></div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="muted small">Use your mobile number / username and password.</p>
+    <div id="loginMsg"></div>
+    <form id="loginForm" novalidate>
+      <div class="field mb"><label for="username">Mobile number / Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required></div>
+      <div class="field mb"><label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn-primary btn-lg">Login</button>
+    </form>
+    <details class="mt" open>
+      <summary><b>Demo credentials</b> (tap "Use" to fill the form)</summary>
+      <div class="table-wrap mt"><table class="cred-table" id="credTable"><thead><tr><th>Role</th><th>Username</th><th>Password</th><th></th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <p class="small muted mt">Demo only: authentication, permissions and data persistence use browser storage, are not secure and are not shared across devices.
+      <button type="button" class="btn btn-sm" id="resetBtn">Reset demo data</button></p>
+  </main>
+  <aside class="login-hero">
+    <h2>Fabrication workshop, from enquiry to installation</h2>
+    <div class="tile"><b>Lead &rarr; Measurement &rarr; Quotation &rarr; Sales Order</b><br>Commercial lifecycle with print-ready documents.</div>
+    <div class="tile"><b>Work Order &rarr; Punching &rarr; Bending &rarr; Fitting &rarr; Welding</b><br>Each team sees only the orders waiting for it.</div>
+    <div class="tile"><b>Powder Coating Out / In &rarr; Glass &rarr; Dispatch &rarr; Installation</b><br>Vendor movement tracked separately.</div>
+  </aside>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/seed.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pg-login.js"></script>
+</body>
+</html>
