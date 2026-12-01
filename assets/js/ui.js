@@ -141,8 +141,8 @@ var UI = {
   menuHtml: function (cur) {
     var st = UI.navState(), n = 0;
     function link(i) { return '<a href="' + i.h + '"' + (i.h === cur ? ' class="active" aria-current="page"' : '') + '>' + E(i.t) + '</a>'; }
-    function sec(key, title, cls, inner, hasActive, defCollapsed) {
-      var collapsed = hasActive ? false : (st[key] !== undefined ? st[key] : defCollapsed);
+    function sec(key, title, cls, inner, defCollapsed) {
+      var collapsed = st[key] !== undefined ? st[key] : defCollapsed;
       var id = 'navsec' + (++n);
       return '<div class="nav-sec ' + cls + (collapsed ? ' collapsed' : '') + '" data-key="' + E(key) + '"><button type="button" class="nav-toggle" aria-expanded="' + (!collapsed) + '" aria-controls="' + id + '"><span>' + E(title) + '</span><span class="chev" aria-hidden="true"></span></button><div class="nav-items" id="' + id + '">' + inner + '</div></div>';
     }
@@ -156,9 +156,9 @@ var UI = {
         if (!s) { inner += link(items[i]); i++; continue; }
         var sub = [];
         while (i < items.length && items[i].s === s) { sub.push(items[i]); i++; }
-        inner += sec(g.g + '/' + s, s, 'sub', sub.map(link).join(''), sub.some(function (x) { return x.h === cur; }), true);
+        inner += sec(g.g + '/' + s, s, 'sub', sub.map(link).join(''), true);
       }
-      h += sec(g.g, g.g, 'group', inner, items.some(function (x) { return x.h === cur; }), false);
+      h += sec(g.g, g.g, 'group', inner, true);
     });
     return h;
   },
