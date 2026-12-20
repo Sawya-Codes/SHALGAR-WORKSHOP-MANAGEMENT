@@ -1,4 +1,4 @@
-# XYZ Fabrication – French Door ERP Demo
+# SATARA Fabrication – French Door ERP Demo
 
 A comprehensive browser-only ERP prototype for French Door Fabrication with client-side persistence, role-based workflows, and detailed commercial & production lifecycle management.
 
