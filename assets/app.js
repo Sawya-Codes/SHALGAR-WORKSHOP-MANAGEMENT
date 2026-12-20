@@ -1,5 +1,5 @@
 /**
- * XYZ Fabrication - French Door ERP Prototype
+ * Shalgar Fabrication - French Door ERP Prototype
  * Application Logic, Data Models, Migrations, Calculation Services & Role-Based Workflow
  */
 
@@ -706,7 +706,7 @@ function shell(title, sub, body) {
   document.body.innerHTML = `
     <div class="shell">
       <aside class="sidebar" id="sidebar">
-        <div class="brand">XYZ FABRICATION<small>FRENCH DOOR ERP</small></div>
+        <div class="brand">Shalgar FABRICATION<small>FRENCH DOOR ERP</small></div>
         <nav class="nav">
           <div class="navlabel">OVERVIEW</div>
           <a href="dashboard.html">▦ &nbsp; Dashboard</a>
@@ -730,7 +730,7 @@ function shell(title, sub, body) {
         <header class="topbar">
           <div style="display:flex;align-items:center;gap:10px">
             <button class="hamb" onclick="$('#sidebar').classList.toggle('open')">☰</button>
-            <strong>XYZ Fabrication ERP</strong>
+            <strong>Shalgar Fabrication ERP</strong>
           </div>
           <div class="right">
             <span class="userlabel muted">${esc(u.first + ' ' + u.last)} · <b>${esc(u.role)}</b></span>
@@ -2225,7 +2225,7 @@ function viewQuotationSheet(id) {
     <div class="quote-sheet">
       <div class="quote-header">
         <div>
-          <div class="quote-title">XYZ FABRICATION</div>
+          <div class="quote-title">Shalgar FABRICATION</div>
           <div class="muted">Custom French Doors & Architectural Metal Systems</div>
           <div style="font-size:12px;margin-top:4px">Site: ${esc(lead.address || 'Pune, MH')}</div>
         </div>
@@ -2829,7 +2829,7 @@ function viewWorkOrderSheet(id) {
       <div class="quote-header" style="border-bottom-color:var(--blue)">
         <div>
           <div class="quote-title">PRODUCTION WORK ORDER</div>
-          <div class="muted">XYZ Fabrication Workshop Job Card</div>
+          <div class="muted">Shalgar Fabrication Workshop Job Card</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:18px;font-weight:800;color:var(--navy)">WO-${o.id}</div>
