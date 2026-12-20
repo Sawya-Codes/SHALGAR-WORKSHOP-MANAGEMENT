@@ -1,5 +1,5 @@
 /**
- * Shalgar Fabrication - French Door ERP Prototype
+ * XYZ Fabrication - French Door ERP Prototype
  * Application Logic, Data Models, Migrations, Calculation Services & Role-Based Workflow
  */
 
@@ -701,36 +701,90 @@ const QuotationService = {
   }
 };
 
+window.toggleSidebar = function() {
+  let isMobile = window.innerWidth <= 960;
+  if (isMobile) {
+    $('#sidebar').classList.toggle('open');
+  } else {
+    let s = $('#appShell');
+    if (s) {
+      s.classList.toggle('collapsed');
+      localStorage.setItem('xyzSidebarCollapsed', s.classList.contains('collapsed') ? '1' : '0');
+    }
+  }
+};
+
+window.toggleNavGroup = function(id) {
+  let g = $(`#navgroup-${id}`);
+  if (g) {
+    g.classList.toggle('collapsed');
+    localStorage.setItem(`xyzNav_${id}_collapsed`, g.classList.contains('collapsed') ? '1' : '0');
+  }
+};
+
 function shell(title, sub, body) {
   let u = current();
+  let isCollapsed = localStorage.getItem('xyzSidebarCollapsed') === '1' && window.innerWidth > 960;
+  let p = page();
+  
+  let isSalesActive = p === 'leads' || p === 'quotations' || p === 'orders' || p === 'workshop';
+  let isManageActive = p === 'manage';
+
+  let salesCollapsed = !isSalesActive && localStorage.getItem('xyzNav_sales_collapsed') === '1';
+  let manageCollapsed = !isManageActive && localStorage.getItem('xyzNav_manage_collapsed') === '1';
+
   document.body.innerHTML = `
-    <div class="shell">
+    <div class="shell ${isCollapsed ? 'collapsed' : ''}" id="appShell">
       <aside class="sidebar" id="sidebar">
-        <div class="brand">Shalgar FABRICATION<small>FRENCH DOOR ERP</small></div>
+        <div class="brand">
+          <div>XYZ FABRICATION<small>FRENCH DOOR ERP</small></div>
+          <button class="sidebar-close" onclick="toggleSidebar()" title="Collapse Menu">✕</button>
+        </div>
         <nav class="nav">
-          <div class="navlabel">OVERVIEW</div>
-          <a href="dashboard.html">▦ &nbsp; Dashboard</a>
-          <div class="navlabel">MANAGE</div>
-          <a href="manage.html#users">♙ &nbsp; Users</a>
-          <a href="manage.html#roles">◈ &nbsp; Roles</a>
-          <a href="manage.html#rates">₹ &nbsp; Rate Sheet Master</a>
-          <a href="manage.html#accessories">✦ &nbsp; Accessories Master</a>
-          <a href="manage.html#techspecs">📋 &nbsp; Tech Specs Master</a>
-          <a href="manage.html#products">▣ &nbsp; Products</a>
-          <a href="manage.html#processes">⚙ &nbsp; Process</a>
-          <a href="manage.html#mapping">⇄ &nbsp; Product-Process Mapping</a>
-          <div class="navlabel">SALES & ORDERS</div>
-          <a href="leads.html">＋ &nbsp; Lead & Measurement</a>
-          <a href="quotations.html">▤ &nbsp; Quotation Management</a>
-          <a href="orders.html">▣ &nbsp; Order Management</a>
-          <a href="workshop.html">☷ &nbsp; Workshop Buckets</a>
+          <div class="navgroup" id="navgroup-overview">
+            <a href="dashboard.html" style="margin-top:6px">▦ &nbsp; Dashboard</a>
+          </div>
+
+          <!-- 1. SALES & ORDERS (FIRST) -->
+          <div class="navgroup ${salesCollapsed ? 'collapsed' : ''}" id="navgroup-sales">
+            <button type="button" class="navgroup-btn" onclick="toggleNavGroup('sales')" title="Click to collapse / expand">
+              <span class="navlabel">SALES & ORDERS</span>
+              <span class="navarrow">▾</span>
+            </button>
+            <div class="navgroup-items">
+              <a href="leads.html">＋ &nbsp; Lead & Measurement</a>
+              <a href="quotations.html">▤ &nbsp; Quotation Management</a>
+              <a href="orders.html">▣ &nbsp; Order Management</a>
+              <a href="workshop.html">☷ &nbsp; Workshop Buckets</a>
+            </div>
+          </div>
+
+          <!-- 2. MANAGE (AFTER SALES & ORDERS) -->
+          <div class="navgroup ${manageCollapsed ? 'collapsed' : ''}" id="navgroup-manage">
+            <button type="button" class="navgroup-btn" onclick="toggleNavGroup('manage')" title="Click to collapse / expand">
+              <span class="navlabel">MANAGE</span>
+              <span class="navarrow">▾</span>
+            </button>
+            <div class="navgroup-items">
+              <a href="manage.html#rates">₹ &nbsp; Rate Sheet Master</a>
+              <a href="manage.html#accessories">✦ &nbsp; Accessories Master</a>
+              <a href="manage.html#techspecs">📋 &nbsp; Tech Specs Master</a>
+              <a href="manage.html#users">♙ &nbsp; Users</a>
+              <a href="manage.html#roles">◈ &nbsp; Roles</a>
+              <a href="manage.html#products">▣ &nbsp; Products</a>
+              <a href="manage.html#processes">⚙ &nbsp; Process</a>
+              <a href="manage.html#mapping">⇄ &nbsp; Product-Process Mapping</a>
+            </div>
+          </div>
         </nav>
       </aside>
       <div class="main">
         <header class="topbar">
-          <div style="display:flex;align-items:center;gap:10px">
-            <button class="hamb" onclick="$('#sidebar').classList.toggle('open')">☰</button>
-            <strong>Shalgar Fabrication ERP</strong>
+          <div class="left">
+            <button class="menutoggle" onclick="toggleSidebar()" title="Collapse / Expand Left Menu">
+              <span>☰</span> <span style="font-size:12px;font-weight:700">Menu</span>
+            </button>
+            <strong style="font-size:15px">XYZ Fabrication ERP</strong>
           </div>
           <div class="right">
             <span class="userlabel muted">${esc(u.first + ' ' + u.last)} · <b>${esc(u.role)}</b></span>
@@ -762,6 +816,15 @@ function shell(title, sub, body) {
               href.startsWith('workshop') ? 'workshop' : 'dashboard';
     if (!allowed(key)) a.style.display = 'none';
     if (href.startsWith(page())) a.classList.add('active');
+  });
+
+  // Hide empty nav groups if all children are hidden for restricted roles
+  ['sales', 'manage'].forEach(grpId => {
+    let grp = $(`#navgroup-${grpId}`);
+    if (grp) {
+      let visibleLinks = [...grp.querySelectorAll('.navgroup-items a')].filter(el => el.style.display !== 'none');
+      if (visibleLinks.length === 0) grp.style.display = 'none';
+    }
   });
 }
 
@@ -2225,7 +2288,7 @@ function viewQuotationSheet(id) {
     <div class="quote-sheet">
       <div class="quote-header">
         <div>
-          <div class="quote-title">Shalgar FABRICATION</div>
+          <div class="quote-title">XYZ FABRICATION</div>
           <div class="muted">Custom French Doors & Architectural Metal Systems</div>
           <div style="font-size:12px;margin-top:4px">Site: ${esc(lead.address || 'Pune, MH')}</div>
         </div>
@@ -2829,7 +2892,7 @@ function viewWorkOrderSheet(id) {
       <div class="quote-header" style="border-bottom-color:var(--blue)">
         <div>
           <div class="quote-title">PRODUCTION WORK ORDER</div>
-          <div class="muted">Shalgar Fabrication Workshop Job Card</div>
+          <div class="muted">XYZ Fabrication Workshop Job Card</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:18px;font-weight:800;color:var(--navy)">WO-${o.id}</div>
