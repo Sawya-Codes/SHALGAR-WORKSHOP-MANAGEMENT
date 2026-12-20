@@ -1,5 +1,5 @@
 /**
- * XYZ Fabrication - French Door ERP Prototype
+ * SATARA Fabrication - French Door ERP Prototype
  * Application Logic, Data Models, Migrations, Calculation Services & Role-Based Workflow
  */
 
@@ -26,10 +26,10 @@ const WORKFLOW_SEQUENCE = [
 const seed = {
   version: 2,
   users: [
-    { id: 1, first: 'Admin', last: 'Admin', username: 'admin', password: 'Admin', email: 'admin@xyzfabrication.in', role: 'Management', active: true },
-    { id: 2, first: 'Pankaj', last: 'Jadhav', username: 'pankaj', password: '1234', email: 'pankaj@xyzfabrication.in', role: 'Punching Team', active: true },
-    { id: 3, first: 'Rohit', last: 'Patil', username: 'rohit', password: '1234', email: 'rohit@xyzfabrication.in', role: 'Bending Team', active: true },
-    { id: 4, first: 'Sneha', last: 'Shinde', username: 'sneha', password: '1234', email: 'sneha@xyzfabrication.in', role: 'Sales Team', active: true }
+    { id: 1, first: 'Admin', last: 'Admin', username: 'admin', password: 'Admin', email: 'admin@satarafabrication.in', role: 'Management', active: true },
+    { id: 2, first: 'Pankaj', last: 'Jadhav', username: 'pankaj', password: '1234', email: 'pankaj@satarafabrication.in', role: 'Punching Team', active: true },
+    { id: 3, first: 'Rohit', last: 'Patil', username: 'rohit', password: '1234', email: 'rohit@satarafabrication.in', role: 'Bending Team', active: true },
+    { id: 4, first: 'Sneha', last: 'Shinde', username: 'sneha', password: '1234', email: 'sneha@satarafabrication.in', role: 'Sales Team', active: true }
   ],
   roles: [
     { id: 1, name: 'Management', active: true, ops: ['dashboard', 'manage', 'leads', 'quotations', 'orders', 'workshop'] },
@@ -737,7 +737,7 @@ function shell(title, sub, body) {
     <div class="shell ${isCollapsed ? 'collapsed' : ''}" id="appShell">
       <aside class="sidebar" id="sidebar">
         <div class="brand">
-          <div>XYZ FABRICATION<small>FRENCH DOOR ERP</small></div>
+          <div>SATARA FABRICATION<small>FRENCH DOOR ERP</small></div>
           <button class="sidebar-close" onclick="toggleSidebar()" title="Collapse Menu">✕</button>
         </div>
         <nav class="nav">
@@ -784,7 +784,7 @@ function shell(title, sub, body) {
             <button class="menutoggle" onclick="toggleSidebar()" title="Collapse / Expand Left Menu">
               <span>☰</span> <span style="font-size:12px;font-weight:700">Menu</span>
             </button>
-            <strong style="font-size:15px">XYZ Fabrication ERP</strong>
+            <strong style="font-size:15px">SATARA Fabrication ERP</strong>
           </div>
           <div class="right">
             <span class="userlabel muted">${esc(u.first + ' ' + u.last)} · <b>${esc(u.role)}</b></span>
@@ -2288,7 +2288,7 @@ function viewQuotationSheet(id) {
     <div class="quote-sheet">
       <div class="quote-header">
         <div>
-          <div class="quote-title">XYZ FABRICATION</div>
+          <div class="quote-title">SATARA FABRICATION</div>
           <div class="muted">Custom French Doors & Architectural Metal Systems</div>
           <div style="font-size:12px;margin-top:4px">Site: ${esc(lead.address || 'Pune, MH')}</div>
         </div>
@@ -2892,7 +2892,7 @@ function viewWorkOrderSheet(id) {
       <div class="quote-header" style="border-bottom-color:var(--blue)">
         <div>
           <div class="quote-title">PRODUCTION WORK ORDER</div>
-          <div class="muted">XYZ Fabrication Workshop Job Card</div>
+          <div class="muted">SATARA Fabrication Workshop Job Card</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:18px;font-weight:800;color:var(--navy)">WO-${o.id}</div>
